@@ -222,8 +222,9 @@ if (otherLayer.getLayers().length) {
 // Instagram button, top right
 var insta = L.control({position:'topright'});
 insta.onAdd = function(){
-  var box = L.DomUtil.create('div','leaflet-bar');
-  box.innerHTML = '<a href="https://www.instagram.com/kitingspots/" target="_blank" rel="noopener" title="Instagram" aria-label="Rapture on Instagram, opens in a new tab" style="display:flex;align-items:center;justify-content:center;width:36px;height:36px"><img src="css/images/instagram.svg" alt="" width="24" height="27" style="display:block"></a>';
+  var box = L.DomUtil.create('div','');
+  box.style.cssText = 'background:none!important;border:0!important;box-shadow:none!important;border-radius:50%!important';
+  box.innerHTML = '<a href="https://www.instagram.com/kitingspots/" target="_blank" rel="noopener" title="Instagram" aria-label="Rapture on Instagram, opens in a new tab" style="display:block;width:44px;height:44px;border-radius:50%;box-shadow:0 1px 6px rgba(0,0,0,.35)"><img src="css/images/instagram.png" alt="" width="44" height="44" style="display:block"></a>';
   L.DomEvent.disableClickPropagation(box);
   return box;
 };
