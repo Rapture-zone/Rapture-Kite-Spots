@@ -22,8 +22,6 @@
   html, body, #map {width:100%;height:100%;margin:0;padding:0;}
   .label-state{color:#323232;font-size:10pt;font-family:'Open Sans',sans-serif;text-shadow:0 0 2px rgba(255,255,255,.85);pointer-events:none}
   .leaflet-interactive{cursor:pointer}
-  /* State toggle panel */
-  .leaflet-control-layers-overlays label{margin:2px 0}
   .state-swatch{display:inline-block;width:10px;height:10px;border-radius:50%;border:1px solid #232323;margin:0 6px 0 2px;vertical-align:-1px}
 </style>
 </head>
@@ -221,20 +219,6 @@ if (otherLayer.getLayers().length) {
 }
 
 // State on/off panel (Leaflet's built-in layer control; open on desktop, tap-to-open on phones)
-var layersControl = L.control.layers(null, overlays, {collapsed: isTouch, position:'topright'}).addTo(map);
-// Desktop: make the » button collapse the panel (and the layers icon re-open it)
-if (!isTouch) {
-  var lcEl = layersControl.getContainer();
-  var lcToggle = lcEl.querySelector('.leaflet-control-layers-toggle');
-  var panelOpen = true;
-  L.DomEvent.on(lcToggle, 'click', function(e){
-    L.DomEvent.stop(e);
-    panelOpen = !panelOpen;
-    if (panelOpen) layersControl.expand(); else layersControl.collapse();
-    lcToggle.blur();
-  });
-}
-
 // Fit to data bounds if available
 try{
   var fg=L.featureGroup(stateLayers);
