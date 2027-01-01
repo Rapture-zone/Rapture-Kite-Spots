@@ -219,6 +219,16 @@ if (otherLayer.getLayers().length) {
 }
 
 // State on/off panel (Leaflet's built-in layer control; open on desktop, tap-to-open on phones)
+// Instagram button, top right
+var insta = L.control({position:'topright'});
+insta.onAdd = function(){
+  var box = L.DomUtil.create('div','leaflet-bar');
+  box.innerHTML = '<a href="https://www.instagram.com/kitingspots/" target="_blank" rel="noopener" title="Instagram" aria-label="Rapture on Instagram, opens in a new tab" style="display:flex;align-items:center;justify-content:center;width:36px;height:36px"><img src="css/images/instagram.svg" alt="" width="24" height="27" style="display:block"></a>';
+  L.DomEvent.disableClickPropagation(box);
+  return box;
+};
+insta.addTo(map);
+
 // Fit to data bounds if available
 try{
   var fg=L.featureGroup(stateLayers);
