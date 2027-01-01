@@ -43,7 +43,6 @@ L.control.locate({locateOptions:{maxZoom:10}}).addTo(map);
 // Give the map an initial, valid view
 var AU_BOUNDS = L.latLngBounds([[-44,112],[-10,154]]);
 map.fitBounds(AU_BOUNDS);
-map.setMaxBounds(AU_BOUNDS.pad(0.15));
 
 // Basemap
 var osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -233,6 +232,7 @@ try{
   var b=fg.getBounds(); if(b && b.isValid() && !location.hash) map.fitBounds(b.pad(0.05));
 }catch(e){console.warn(e);}
 </script>
+<script src="https://rapture-zone.github.io/wind/wind.js"></script>
 </body>
 </html>
 
